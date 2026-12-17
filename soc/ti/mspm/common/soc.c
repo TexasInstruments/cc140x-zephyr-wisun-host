@@ -35,5 +35,17 @@ void soc_early_init_hook(void)
 		DL_FactoryRegion_initTrimTable();
 	}
 #endif
+
+#if defined(DL_SYSCTL_NMI_SRAM_DED)
+	/*
+	 * The SRAM ECC double-error NMI flag survives a SYSRST (debugger reset).
+	 * SRAM ECC is not initialised after reset, so a flag latched by the
+	 * previous run or by the debugger reading uninitialised RAM is stale:
+	 * clear it before anything can take the NMI for it.
+	 */
+	if (DL_SYSCTL_getRawNonMaskableInterruptStatus(DL_SYSCTL_NMI_SRAM_DED) != 0U) {
+		DL_SYSCTL_clearNonMaskableInterruptStatus(DL_SYSCTL_NMI_SRAM_DED);
+	}
+#endif
 }
 #endif /* CONFIG_HAS_MSPM0_SDK */

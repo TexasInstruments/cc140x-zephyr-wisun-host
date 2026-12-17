@@ -1,0 +1,49 @@
+# Wi-SUN L2 configuration options
+
+# Copyright (c) 2026 Texas Instruments Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig NET_L2_WISUN
+	bool "Wi-SUN FAN L2"
+	depends on NETWORKING
+	depends on NET_IPV6
+	depends on WISUN_RCP_HOST
+	help
+	  Network interface on top of the TI Wi-SUN FAN stack
+	  (modules/ti-wisun-nanostack). Same split as the OpenThread L2: the
+	  stack keeps the mesh (6LoWPAN, RPL, MPL, security) and does the
+	  routing; this L2 only passes complete IPv6 datagrams between the
+	  stack and Zephyr, and mirrors the join state and the node's
+	  addresses into the interface, so Zephyr sockets work over Wi-SUN.
+
+if NET_L2_WISUN
+
+config NET_L2_WISUN_MANUAL_START
+	bool "Start the Wi-SUN stack manually"
+	help
+	  By default the stack is started (RCP handshake and join) when the
+	  interface is brought up. With this option the application calls
+	  wisun_router_start() itself.
+
+config NET_L2_WISUN_THREAD_STACK_SIZE
+	int "Wi-SUN L2 thread stack size"
+	default 3072
+	help
+	  The thread starts the stack and then keeps the interface state and
+	  addresses in step with it.
+
+config NET_L2_WISUN_THREAD_PRIO
+	int "Wi-SUN L2 thread priority"
+	default 7
+
+config NET_L2_WISUN_INIT_PRIO
+	int "Wi-SUN network device init priority"
+	default 80
+
+module = NET_L2_WISUN
+module-dep = NET_LOG
+module-str = Log level for the Wi-SUN L2
+module-help = Enables Wi-SUN L2 debug messages.
+source "subsys/net/Kconfig.template.log_config.net"
+
+endif # NET_L2_WISUN

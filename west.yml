@@ -402,6 +402,10 @@ manifest:
       path: modules/crypto/tf-psa-crypto
       groups:
         - crypto
+    - name: ti-wisun-nanostack
+      remote: downstream
+      revision: 38e6c56478ff45ad678e9d55384334842d20f2d5
+      path: modules/lib/ti-wisun-nanostack
     - name: trusted-firmware-a
       revision: 4aef38a5bf03edfa615c1f8af5a49e7065f9fb3f
       path: modules/tee/tf-a/trusted-firmware-a

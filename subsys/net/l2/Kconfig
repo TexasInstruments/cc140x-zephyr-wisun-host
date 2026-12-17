@@ -29,6 +29,8 @@ source "subsys/net/l2/ieee802154/Kconfig"
 
 source "subsys/net/l2/openthread/Kconfig"
 
+source "subsys/net/l2/wisun/Kconfig"
+
 config NET_L2_CUSTOM_IEEE802154
 	bool "Custom IEEE802154 L2"
 	select NET_L2_PHY_IEEE802154

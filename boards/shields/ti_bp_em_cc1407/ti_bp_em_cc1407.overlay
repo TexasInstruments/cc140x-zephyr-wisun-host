@@ -1,0 +1,32 @@
+/*
+ * Copyright (c) 2026 Texas Instruments Incorporated
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * CC1407 transceiver BoosterPack on the standard 40-pin BoosterPack header:
+ *
+ *   Signal    BP pin
+ *   SCLK         7    boosterpack_spi
+ *   POCI        14    boosterpack_spi
+ *   PICO        15    boosterpack_spi
+ *   CS_N        18    GPIO chip select
+ *   INT         23    TRX DIO1, low when the TRX has data for the host
+ *   RESET_N     36    low holds the TRX in reset
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&boosterpack_spi {
+	status = "okay";
+	cs-gpios = <&boosterpack_header 18 GPIO_ACTIVE_LOW>;
+
+	ti_cc14xx: ti_cc14xx@0 {
+		compatible = "ti,cc14xx-trx";
+		reg = <0>;
+		spi-max-frequency = <4000000>;
+
+		/* Driven high to run, low to reset */
+		reset-gpios = <&boosterpack_header 36 GPIO_ACTIVE_HIGH>;
+		trx-host-spi-int-gpios = <&boosterpack_header 23 GPIO_ACTIVE_LOW>;
+	};
+};

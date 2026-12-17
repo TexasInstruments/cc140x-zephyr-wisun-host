@@ -1,0 +1,68 @@
+/*
+ * Copyright (c) 2026 Texas Instruments Incorporated
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Memory layout of the Wi-SUN router node on the LP-MSPM0G3519. The CC14xx
+ * wiring is the ti_bp_em_cc1407 shield.
+ */
+
+/*
+ * The Wi-SUN router image (about 360 KB of code) needs both flash banks.
+ * MSPM0G3519 bank 0 (0x0, 256 KB) and bank 1 (0x40000, 256 KB) are contiguous
+ * in the address map, so expose them as one 512 KB code region.
+ */
+/delete-node/ &flash1;
+
+/* Replace the board's MCUboot layout (32 + 96 + 96 + 32 KB in bank 0) */
+/delete-node/ &boot_partition;
+/delete-node/ &slot0_partition;
+/delete-node/ &slot1_partition;
+/delete-node/ &storage_partition;
+
+&flash0 {
+	reg = <0x0 DT_SIZE_K(512)>;
+	ranges = <0x0 0x0 DT_SIZE_K(512)>;
+
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		code_partition: partition@0 {
+			label = "code";
+			reg = <0x0 DT_SIZE_K(496)>;
+		};
+
+		/*
+		 * Wi-SUN stack state through settings / NVS: 16 sectors of
+		 * 1 KB at the top of bank 1.
+		 */
+		storage_partition: partition@7c000 {
+			label = "storage";
+			reg = <0x7c000 DT_SIZE_K(16)>;
+		};
+	};
+};
+
+/ {
+	chosen {
+		zephyr,code-partition = &code_partition;
+	};
+
+	/* LEDs of the CoAP "led" resource (src/coap_led.c) */
+	aliases {
+		coap-rled = &led1;
+		coap-gled = &led2;
+	};
+};
+
+/*
+ * sram1 (64 KB at 0x20210000, not contiguous with sram0) holds the Nanostack
+ * heap: the module relocates mesh_system.c .bss (app_stack_heap) to SRAM1
+ * when CONFIG_WISUN_RCP_HOST_HEAP_IN_SRAM1=y.
+ */
+&sram1 {
+	compatible = "zephyr,memory-region", "mmio-sram";
+	zephyr,memory-region = "SRAM1";
+};

@@ -1,0 +1,61 @@
+# Copyright (c) 2026 Texas Instruments Incorporated
+# SPDX-License-Identifier: Apache-2.0
+
+mainmenu "Wi-SUN FAN router node"
+
+config ROUTER_NODE_TCP_CLIENT
+	bool "TCP client to a server behind the border router"
+	depends on NET_TCP && NET_SOCKETS
+	help
+	  Once the node has joined, connect to the TCP server at
+	  ROUTER_NODE_TCP_PEER_ADDR, send a short message at a fixed
+	  interval and log what the server sends back. A lost connection
+	  is opened again after ROUTER_NODE_TCP_RECONNECT_DELAY.
+
+if ROUTER_NODE_TCP_CLIENT
+
+config ROUTER_NODE_TCP_PEER_ADDR
+	string "IPv6 address of the TCP server"
+	default "2020:abcd::212:4b00:339a:6bde"
+	help
+	  Global IPv6 address of the TCP server in text form, for example
+	  "2020:abcd::212:4b00:339a:6bde". No brackets, no prefix length
+	  and no port.
+
+	  For a server on the border router host this is the address of
+	  the border router itself: its network prefix followed by its
+	  EUI-64 with the seventh bit of the first byte inverted
+	  (00:12:4b:00:33:9a:6b:de gives 212:4b00:339a:6bde). The default
+	  belongs to one particular border router board, so read the
+	  address of yours (see README.rst) and set it here.
+
+config ROUTER_NODE_TCP_PEER_PORT
+	int "Port of the TCP server"
+	default 5678
+	range 1 65535
+
+config ROUTER_NODE_TCP_SEND_INTERVAL
+	int "Seconds between two messages"
+	default 10
+	range 1 86400
+
+config ROUTER_NODE_TCP_RECONNECT_DELAY
+	int "Seconds before a new connection attempt"
+	default 5
+	range 1 3600
+
+endif # ROUTER_NODE_TCP_CLIENT
+
+config ROUTER_NODE_COAP_LED
+	bool "CoAP server with an LED resource"
+	default y
+	depends on COAP_SERVER && GPIO
+	depends on $(dt_alias_enabled,coap-rled) && $(dt_alias_enabled,coap-gled)
+	help
+	  CoAP server on UDP port 5683 with the resource "led" of the TI
+	  Wi-SUN CoAP node: GET returns the state of the red and the green
+	  LED, PUT and POST switch one of them. The coap command of the TI
+	  pySpinel CLI on a border router uses it. The LEDs are the
+	  devicetree aliases coap-rled and coap-gled.
+
+source "Kconfig.zephyr"

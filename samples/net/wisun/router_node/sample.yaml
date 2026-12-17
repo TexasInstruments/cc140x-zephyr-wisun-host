@@ -1,0 +1,58 @@
+sample:
+  name: Wi-SUN FAN router node (TI Nanostack + CC14xx RCP)
+common:
+  tags:
+    - net
+    - wisun
+tests:
+  sample.net.wisun.router_node:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+  sample.net.wisun.router_node.300kbps:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_args: EXTRA_CONF_FILE=overlay-300kbps.conf
+  sample.net.wisun.router_node.ofdm_o1_mcs6:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_args: EXTRA_CONF_FILE=overlay-ofdm-o1-mcs6.conf
+  sample.net.wisun.router_node.ofdm_o1_mcs3:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_NA_OFDM_O1_MCS3_PLAN5=y
+  sample.net.wisun.router_node.ofdm_o1_mcs4:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_NA_OFDM_O1_MCS4_PLAN5=y
+  sample.net.wisun.router_node.ofdm_o1_mcs5:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_NA_OFDM_O1_MCS5_PLAN5=y
+  sample.net.wisun.router_node.ofdm_o2_mcs5:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_NA_OFDM_O2_MCS5_PLAN4=y
+  sample.net.wisun.router_node.ofdm_o2_mcs6:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_NA_OFDM_O2_MCS6_PLAN4=y
+  sample.net.wisun.router_node.phy.bz_3:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_BZ_3_PLAN2=y
+  sample.net.wisun.router_node.phy.jp_4b:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_JP_4B_PLAN23=y
+  sample.net.wisun.router_node.phy.eu_1a_plan36:
+    platform_allow: lp_mspm0g3519
+    build_only: true
+    extra_configs:
+      - CONFIG_WISUN_PHY_EU_1A_PLAN36=y

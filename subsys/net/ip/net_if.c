@@ -6519,6 +6519,11 @@ static void set_default_name(struct net_if *iface)
 		static int count;
 
 		snprintk(name, sizeof(name), "thread%d", count++);
+	} else if (IS_ENABLED(CONFIG_NET_L2_WISUN) &&
+		   (net_if_l2(iface) == &NET_L2_GET_NAME(WISUN))) {
+		static int count;
+
+		snprintk(name, sizeof(name), "wisun%d", count++);
 	} else if (IS_ENABLED(CONFIG_NET_VLAN) &&
 		   (net_if_l2(iface) == &NET_L2_GET_NAME(VIRTUAL))) {
 		static int count;

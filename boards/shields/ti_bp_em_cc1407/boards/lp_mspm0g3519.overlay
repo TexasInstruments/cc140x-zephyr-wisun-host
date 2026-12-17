@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) 2026 Texas Instruments Incorporated
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * LP-MSPM0G3519, BoosterPack Module 1 (J1-J4). What differs from the board's
+ * defaults:
+ */
+
+/* BoosterPack pin 7 is PB31; the board's SPI1 default clock pin is PB9 */
+&boosterpack_spi {
+	pinctrl-0 = <&spi1_sclk_pb31 &spi1_pico_pb8 &spi1_poci_pb7>;
+	pinctrl-names = "default";
+};
+
+/* SPI0 is not wired to the TRX; keep it off so its CS pin (PA8) stays free */
+&spi0 {
+	status = "disabled";
+};
