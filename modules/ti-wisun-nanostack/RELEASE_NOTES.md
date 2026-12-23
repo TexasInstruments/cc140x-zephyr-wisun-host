@@ -3,8 +3,8 @@
 | | |
 | --- | --- |
 | Release | Engineering release, release candidate 1, 2026-12-18. First release. |
-| Tag | `wisun_g2_00_01_00` |
-| Branch | `feature/wisun-fan-host` |
+| Tag | `wisun_g2_00_01_00.ea1` |
+| Branch | `release/wisun_g2_00_01_xx` |
 | Based on | TI Zephyr release `v4.4.0-ti-01.01.00.02` (Zephyr 4.4.0) |
 
 Companion release: the Linux host for the same CC1407 RCP, described in the Linux host release notes. Both notes use the same section order, so each section has its counterpart there.
@@ -38,7 +38,7 @@ The same CC1407 RCP serves two hosts. This table is identical in both release no
 | --- | --- | --- |
 | Release state | Engineering release, first release | Early access |
 | Host hardware | LP-MSPM0G3519 LaunchPad (MSPM0G3519, Arm Cortex-M0+) | BeagleBone Black (32-bit Arm), PocketBeagle 2 (64-bit Arm) |
-| Host software | Zephyr 4.4.0, TI tree: branch `feature/wisun-fan-host`, tag `wisun_g2_00_01_00`, on TI release `v4.4.0-ti-01.01.00.02` | Linux, kernel 4.x and 6.x, with `wfantund` and `wfanctl` |
+| Host software | Zephyr 4.4.0, TI tree: branch `release/wisun_g2_00_01_xx`, tag `wisun_g2_00_01_00.ea1`, on TI release `v4.4.0-ti-01.01.00.02` | Linux, kernel 4.x and 6.x, with `wfantund` and `wfanctl` |
 | Radio | CC1407 with the Wi-SUN RCP firmware | CC1407 with the Wi-SUN RCP firmware |
 | Host to RCP link | SPI, one interrupt line, one reset line (BP-EM-CC1407 BoosterPack) | SPI, interrupt and reset lines (wired) |
 | Wi-SUN stack | TI Wi-SUN Nanostack | TI Wi-SUN Nanostack |
@@ -114,7 +114,7 @@ SUN OFDM support is under development. It is included for evaluation and is not 
 
 ### 5. Build system and delivery
 
-- The release is one commit on the TI Zephyr release `v4.4.0-ti-01.01.00.02`, on the branch `feature/wisun-fan-host`, tagged `wisun_g2_00_01_00`.
+- The release is based on the TI Zephyr release `v4.4.0-ti-01.01.00.02`, on the branch `release/wisun_g2_00_01_xx`, tagged `wisun_g2_00_01_00.ea1`.
 - The Wi-SUN stack is the west project `ti-wisun-nanostack` of `west.yml`. It is not a part of the Zephyr tree.
 - Four west projects are needed: `west update hal_ti cmsis cmsis_6 ti-wisun-nanostack`.
 - The sample builds with `west build` and the Zephyr SDK 1.0.1 Arm toolchain, and flashes with `west flash`.
@@ -168,13 +168,13 @@ Both hosts use the same Wi-SUN RCP firmware on the CC1407. This section is ident
 
 - SUN OFDM needs the layered image on both ends of a link.
 - Linux host: the layered image is part of the Linux host repository.
-- Zephyr host: the image is not in the Zephyr repository and is delivered separately.
+- Zephyr host: the image is not in the Zephyr repository. It is attached to the release as `CC1407_wisun_rcp_795d04.bin`.
 
 ## Components and tools
 
 | Component | Version | Delivery |
 | --- | --- | --- |
-| Zephyr | 4.4.0, TI tree, tag `wisun_g2_00_01_00` on TI release `v4.4.0-ti-01.01.00.02` | This repository |
+| Zephyr | 4.4.0, TI tree, tag `wisun_g2_00_01_00.ea1` on TI release `v4.4.0-ti-01.01.00.02` | This repository |
 | TI Wi-SUN Nanostack | Branch `next` | West project `ti-wisun-nanostack` |
 | mbed TLS (inside the stack) | 2.22 | With the stack |
 | HAL_TI | Revision of the Zephyr manifest | West project `hal_ti` |
@@ -183,7 +183,7 @@ Both hosts use the same Wi-SUN RCP firmware on the CC1407. This section is ident
 | Python | 3.12 | Not included |
 | west | 1.5 | Not included, `pip install west` |
 | OpenOCD | TI OpenOCD with MSPM0 and XDS110 support | Not included |
-| Wi-SUN RCP firmware for the CC1407 | See "RCP firmware" | Not included, delivered separately |
+| Wi-SUN RCP firmware for the CC1407 | See "RCP firmware" | `CC1407_wisun_rcp_795d04.bin`, attached to the release |
 
 ## Upgrade notes
 
@@ -233,7 +233,7 @@ The hardware tests ran on the development tree. The release branch was checked f
 ## Quick path
 
 1. Install the Zephyr SDK 1.0.1 Arm toolchain and `west`.
-2. Clone the tag `wisun_g2_00_01_00` of this repository into a workspace and run `west init -l zephyr`.
+2. Clone the branch `release/wisun_g2_00_01_xx` of this repository into a workspace and run `west init -l zephyr`.
 3. Fetch the modules and the stack: `west update hal_ti cmsis cmsis_6 ti-wisun-nanostack`.
 4. Build the router node sample: `west build -b lp_mspm0g3519 zephyr/samples/net/wisun/router_node`. For OFDM add the overlay of the mode.
 5. Flash the RCP firmware to the CC1407 and the image to the LP-MSPM0G3519 (`west flash`), then start a border router on the same PHY mode.
@@ -242,4 +242,4 @@ The README of the router node sample gives the exact commands for each step.
 
 ## Versioning
 
-The tag name is the release version: `wisun_g2_00_01_00`. The revisions of the modules and of the stack are in `west.yml` at that tag.
+The tag name is the release version: `wisun_g2_00_01_00.ea1`. The revisions of the modules and of the stack are in `west.yml` at that tag.

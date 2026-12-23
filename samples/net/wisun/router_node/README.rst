@@ -153,7 +153,7 @@ Get the code
    mkdir wisun-ws && cd wisun-ws
    python3.12 -m venv .venv && . .venv/bin/activate
    pip install west
-   git clone -b feature/wisun-fan-host <url of this repository> zephyr
+   git clone -b release/wisun_g2_00_01_xx https://github.com/TexasInstruments/cc140x-zephyr-wisun-host zephyr
    pip install -r zephyr/scripts/requirements-base.txt
    west init -l zephyr
    west update hal_ti cmsis cmsis_6 ti-wisun-nanostack
@@ -217,8 +217,11 @@ from during the EAP-TLS join, and with less the certificate check of the border 
 Flash the CC1407 (RCP firmware)
 ===============================
 
-The CC1407 needs the Wi-SUN RCP firmware. It is not part of this tree and is delivered separately.
-There are two images:
+The CC1407 needs the Wi-SUN RCP firmware. It is not part of this tree. The image of this release is
+``CC1407_wisun_rcp_795d04.bin``, a layered image. It is attached to the release and can be downloaded
+from https://github.com/TexasInstruments/ti-wisunfantund/raw/release/artifacts/CC1407_wisun_rcp_795d04.bin.
+
+There are two kinds of image:
 
 - ``rcp_trx.out``, the layered image: FSK and SUN OFDM profiles, frames of up to 2047 bytes. The
   defaults of this sample fit this image.
